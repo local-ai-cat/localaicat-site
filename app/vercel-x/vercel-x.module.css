@@ -1,0 +1,22 @@
+.page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 64px 24px 96px;
+}
+
+.title {
+  margin: 0 0 12px;
+}
+
+.lede {
+  margin: 0 0 32px;
+  opacity: 0.8;
+}
+
+.film {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  background: #000;
+}

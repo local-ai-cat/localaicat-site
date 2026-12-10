@@ -26,7 +26,7 @@ declare global {
 }
 export const catStorageKey = "space-cadet-appearance-v1";
 // Bump when cadet-model.js or cadet-passport.js change: versioned /space-demo files are served from the browser cache.
-const cadetScriptVersion = "20261019";
+const cadetScriptVersion = "20261210";
 let runtimePromise: Promise<CatRuntime> | null = null;
 function loadScript(src: string): Promise<void> {
   return new Promise((resolve, reject) => {

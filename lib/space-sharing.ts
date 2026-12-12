@@ -8,6 +8,16 @@ export const homeShareCopy = {
 export const spaceShareImage = "/assets/space-cadet-share-20261017.png";
 export const spaceShareVideo = "/share-study/space-share-motion-v3.mp4";
 
+export function spaceShareArtwork(origin: URL) {
+  return {
+    url: new URL(spaceShareImage, origin).href,
+    width: 1200,
+    height: 630,
+    alt: "Space Cadet and a tethered rocket. Local AI Cat — a little universe, all yours.",
+    type: "image/png"
+  };
+}
+
 /**
  * The shared artwork for every page. Without `copy`, cards take each page's own title and description;
  * the homepage passes `homeShareCopy` (Next replaces openGraph as a whole, so a page override must carry the artwork too).
@@ -19,13 +29,7 @@ export function spaceSharingMetadata(
 ): Pick<Metadata, "metadataBase" | "openGraph" | "twitter"> {
   // Preview cards must resolve to the preview's artwork, never the production host.
   const origin = new URL(previewHost ? `https://${previewHost}` : siteUrl);
-  const image = {
-    url: new URL(spaceShareImage, origin).href,
-    width: 1200,
-    height: 630,
-    alt: "Space Cadet and a tethered rocket. Local AI Cat — a little universe, all yours.",
-    type: "image/png"
-  };
+  const image = spaceShareArtwork(origin);
   // Messages can play a direct MP4 in its link card; other clients keep the still.
   const video = {
     url: new URL(spaceShareVideo, origin).href,
